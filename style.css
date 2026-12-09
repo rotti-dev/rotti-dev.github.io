@@ -11,7 +11,9 @@
     --neon-cyan: #22d3ee;
     --text-main: #e6edf3;
     --text-muted: #8b96a5;
+    --heading: #ffffff;
     --border-subtle: rgba(255, 255, 255, 0.08);
+    color-scheme: dark;
     --radius-lg: 18px;
     --radius-md: 12px;
     --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -39,6 +41,7 @@ body {
     padding: 2.5rem 1.25rem;
     position: relative;
     overflow-x: hidden;
+    transition: background-color 0.45s ease, color 0.45s ease;
 }
 
 /* Subtle ambient glow blobs – very low opacity, no overload */
@@ -94,7 +97,7 @@ header {
     font-family: 'Cascadia Code', 'JetBrains Mono', 'Courier New', monospace;
     font-size: 1.9rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--heading);
     letter-spacing: 0.5px;
     position: relative;
     display: inline-block;
@@ -173,7 +176,8 @@ header {
     -webkit-backdrop-filter: blur(12px);
     transition: transform var(--transition-smooth),
                 box-shadow var(--transition-smooth),
-                border-color var(--transition-smooth);
+                border-color var(--transition-smooth),
+                background-color 0.45s ease;
     overflow: hidden;
 }
 
@@ -251,7 +255,7 @@ header {
 .project-title {
     font-size: 1.45rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--heading);
     margin-bottom: 0.6rem;
     letter-spacing: 0.2px;
 }
@@ -363,7 +367,8 @@ header {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     transition: border-color 0.25s ease, transform 0.25s ease,
-                box-shadow 0.25s ease, color 0.25s ease;
+                box-shadow 0.25s ease, color 0.25s ease,
+                background-color 0.45s ease;
 }
 
 .terminal-link span:first-child {
@@ -446,6 +451,118 @@ footer .footer-sub {
 .lang-btn:focus-visible {
     outline: 2px solid var(--terminal-green);
     outline-offset: 2px;
+}
+
+/* ============ THEME TOGGLE (DARK / LIGHT) ============ */
+.theme-toggle {
+    position: relative;
+    width: 64px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: #0b1220;
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
+    transition: background 0.45s ease, border-color 0.45s ease;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--terminal-green);
+    outline-offset: 2px;
+}
+
+/* Kleine Sterne, die im Dark-Mode aufblitzen */
+.theme-toggle-stars {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(1.6px 1.6px at 13px 9px, #ffffff 60%, transparent 61%),
+        radial-gradient(1.2px 1.2px at 24px 21px, #cfe0ff 60%, transparent 61%),
+        radial-gradient(1.6px 1.6px at 17px 25px, #ffffff 60%, transparent 61%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+[data-theme="dark"] .theme-toggle-stars {
+    opacity: 1;
+}
+
+/* Slide-Knob: Sonne (Light) <-> Mond (Dark) */
+.theme-toggle-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffe27a, #ffb02e);
+    box-shadow: 0 0 12px rgba(255, 190, 60, 0.75);
+    transition: transform 0.5s cubic-bezier(0.68, -0.3, 0.27, 1.3),
+                background 0.5s ease,
+                box-shadow 0.5s ease;
+    z-index: 1;
+}
+
+[data-theme="dark"] .theme-toggle-knob {
+    transform: translateX(32px);
+    background: #e6edf7;
+    box-shadow: 0 0 10px rgba(190, 215, 255, 0.4);
+}
+
+/* Sichel-Ausstanzung für den Mond */
+.theme-toggle-knob::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    right: -7px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #0b1220;
+    opacity: 0;
+    transform: translateX(12px) scale(0.5);
+    transition: transform 0.5s ease, opacity 0.35s ease;
+}
+
+[data-theme="dark"] .theme-toggle-knob::after {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+/* ============ LIGHT THEME ============ */
+[data-theme="light"] {
+    color-scheme: light;
+    --bg-dark: #eef1f7;
+    --bg-elevated: rgba(255, 255, 255, 0.78);
+    --terminal-green: #009e63;
+    --neon-magenta: #b929d8;
+    --neon-cyan: #0e94b0;
+    --text-main: #1c2534;
+    --text-muted: #5c6779;
+    --heading: #111827;
+    --border-subtle: rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="light"] .theme-toggle {
+    background: #d8dfea;
+}
+
+[data-theme="light"] body::before {
+    background: rgba(0, 158, 99, 0.09);
+}
+
+[data-theme="light"] body::after {
+    background: rgba(185, 41, 216, 0.07);
+}
+
+[data-theme="light"] .status-pill {
+    background: rgba(0, 158, 99, 0.08);
+    border-color: rgba(0, 158, 99, 0.4);
+}
+
+[data-theme="light"] .lang-btn.active {
+    background: rgba(0, 158, 99, 0.12);
 }
 
 /* ============ SCROLL REVEAL ============ */

@@ -120,4 +120,40 @@
         /* ignore */
     }
     applyLanguage(savedLang);
+
+    /* ---------- Theme Toggle (Dark / Light) ---------- */
+    const themeToggle = document.querySelector('.theme-toggle');
+    const rootElement = document.documentElement;
+
+    function applyTheme(theme) {
+        rootElement.setAttribute('data-theme', theme);
+        const isLight = theme === 'light';
+        themeToggle.setAttribute('aria-pressed', String(isLight));
+        themeToggle.setAttribute(
+            'aria-label',
+            isLight ? 'Zum Dark-Mode wechseln' : 'Zum Light-Mode wechseln'
+        );
+        try {
+            localStorage.setItem('rotti-theme', theme);
+        } catch (e) {
+            /* storage may be unavailable (e.g. file:// restrictions) – ignore */
+        }
+    }
+
+    themeToggle.addEventListener('click', () => {
+        const nextTheme = rootElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(nextTheme);
+    });
+
+    // Restore saved theme, default to dark
+    let savedTheme = 'dark';
+    try {
+        const storedTheme = localStorage.getItem('rotti-theme');
+        if (storedTheme === 'light' || storedTheme === 'dark') {
+            savedTheme = storedTheme;
+        }
+    } catch (e) {
+        /* ignore */
+    }
+    applyTheme(savedTheme);
 })();

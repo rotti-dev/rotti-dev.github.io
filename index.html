@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rotti Dev // Official Developer Portal</title>
     <link rel="stylesheet" href="style.css">
+    <script>
+        /* Theme vor dem Rendern setzen, um Dark-Mode-Flash zu vermeiden */
+        (function () {
+            try {
+                if (localStorage.getItem('rotti-theme') === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) { /* storage may be unavailable – ignore */ }
+        })();
+    </script>
 </head>
 <body>
 
@@ -13,6 +23,11 @@
         <header class="reveal">
             <div class="logo">&gt; ROTTI<span>_DEV</span><span class="cursor"></span></div>
             <div class="header-actions">
+                <!-- Theme Toggle (Dark / Light) -->
+                <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Zum Light-Mode wechseln" title="Theme wechseln">
+                    <span class="theme-toggle-stars"></span>
+                    <span class="theme-toggle-knob"></span>
+                </button>
                 <!-- Language Toggle -->
                 <div class="lang-toggle" role="group" aria-label="Language / Sprache">
                     <button type="button" class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
