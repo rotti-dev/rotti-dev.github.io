@@ -321,6 +321,15 @@ header {
     transform: translateY(-2px);
 }
 
+/* Disabled action buttons (e.g. currently offline projects) */
+.btn-disabled {
+    pointer-events: none;
+    cursor: not-allowed;
+    opacity: 0.4;
+    filter: grayscale(0.6);
+    box-shadow: none;
+}
+
 /* ============ GLOBAL LINKS ============ */
 .section-title {
     font-family: 'Cascadia Code', 'JetBrains Mono', 'Courier New', monospace;
