@@ -4,312 +4,78 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rotti Dev // Official Developer Portal</title>
-    <style>
-        :root {
-            --bg-dark: #05080c;
-            --terminal-green: #00ff66;
-            --neon-magenta: #ff00ff;
-            --neon-cyan: #00e5ff;
-            --card-bg: #0d1117;
-            --border-color: #1f2937;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: #e6edf3;
-            font-family: 'Courier New', Courier, monospace;
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2rem 1rem;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(0, 255, 102, 0.08) 0%, transparent 60%),
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 30px 30px, 30px 30px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 720px;
-        }
-
-        /* --- HEADER & STATUS --- */
-        header {
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 1.5rem;
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #ffffff;
-            text-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
-        }
-
-        .logo span {
-            color: var(--terminal-green);
-        }
-
-        .status-pill {
-            background: rgba(0, 255, 102, 0.1);
-            border: 1px solid var(--terminal-green);
-            color: var(--terminal-green);
-            padding: 0.3rem 0.8rem;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            letter-spacing: 1px;
-            box-shadow: 0 0 8px rgba(0, 255, 102, 0.2);
-            animation: pulse 2.5s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
-        }
-
-        /* --- PROJECT CARDS --- */
-        .projects-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            border-radius: 8px;
-            padding: 1.8rem;
-            position: relative;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-3px);
-        }
-
-        /* Spezifische Farben für die Apps */
-        .card-whopays {
-            border: 1px solid var(--neon-cyan);
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
-        }
-        .card-whopays:hover { box-shadow: 0 0 25px rgba(0, 229, 255, 0.25); }
-        .card-whopays .tag { background: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); color: #000; }
-
-        .card-datacore {
-            border: 1px solid var(--neon-magenta);
-            box-shadow: 0 0 20px rgba(255, 0, 255, 0.15);
-        }
-        .card-datacore:hover { box-shadow: 0 0 25px rgba(255, 0, 255, 0.25); }
-        .card-datacore .tag { background: var(--neon-magenta); box-shadow: 0 0 10px var(--neon-magenta); }
-
-        .tag {
-            position: absolute;
-            top: -11px;
-            right: 20px;
-            color: #ffffff;
-            font-size: 0.75rem;
-            font-weight: bold;
-            padding: 0.15rem 0.6rem;
-            border-radius: 3px;
-            letter-spacing: 1px;
-        }
-
-        .project-title {
-            font-size: 1.5rem;
-            color: #ffffff;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-desc {
-            color: #9ca3af;
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .action-row {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .play-btn {
-            display: inline-block;
-            background: transparent;
-            color: var(--terminal-green);
-            border: 1px solid var(--terminal-green);
-            padding: 0.6rem 1.2rem;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.85rem;
-            border-radius: 4px;
-            transition: all 0.2s;
-            box-shadow: 0 0 10px rgba(0, 255, 102, 0.1);
-        }
-
-        .play-btn:hover {
-            background: var(--terminal-green);
-            color: #000000;
-            box-shadow: 0 0 15px var(--terminal-green);
-        }
-
-        .doc-btn {
-            display: inline-block;
-            background: transparent;
-            color: #e6edf3;
-            border: 1px solid var(--border-color);
-            padding: 0.6rem 1.2rem;
-            text-decoration: none;
-            font-size: 0.85rem;
-            border-radius: 4px;
-            transition: all 0.2s;
-        }
-
-        .doc-btn:hover {
-            border-color: #e6edf3;
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        /* --- GLOBAL LINKS --- */
-        .section-title {
-            font-size: 1.1rem;
-            color: var(--terminal-green);
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .link-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 3rem;
-        }
-
-        .terminal-link {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 1rem;
-            text-decoration: none;
-            color: #e6edf3;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            transition: all 0.2s;
-        }
-
-        .terminal-link:hover {
-            border-color: var(--terminal-green);
-            color: var(--terminal-green);
-            background: #111827;
-            box-shadow: 0 0 12px rgba(0, 255, 102, 0.15);
-            transform: translateX(4px);
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            border-top: 1px solid var(--border-color);
-            padding-top: 1.5rem;
-            width: 100%;
-            text-align: center;
-            font-size: 0.8rem;
-            color: #6b7280;
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 8px;
-            height: 15px;
-            background: var(--terminal-green);
-            margin-left: 5px;
-            vertical-align: middle;
-            animation: blink 1s infinite;
-        }
-
-        @keyframes blink {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
         <!-- HEADER -->
-        <header>
+        <header class="reveal">
             <div class="logo">&gt; ROTTI<span>_DEV</span><span class="cursor"></span></div>
-            <div class="status-pill">[ SYSTEM ONLINE ]</div>
+            <div class="header-actions">
+                <!-- Language Toggle -->
+                <div class="lang-toggle" role="group" aria-label="Language / Sprache">
+                    <button type="button" class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+                <div class="status-pill" data-i18n="status">SYSTEM ONLINE</div>
+            </div>
         </header>
 
         <main>
             <div class="projects-grid">
-                
+
                 <!-- NEW PROJECT: WHO PAYS -->
-                <div class="project-card card-whopays">
+                <div class="project-card card-whopays reveal">
                     <div class="tag">BETA v1.0.0</div>
                     <h2 class="project-title">Who Pays (Party Game)</h2>
                     <p class="project-desc">
-                        
+
                     </p>
                     <div class="action-row">
-                        <a href="https://play.google.com/apps/internaltest/4701400643275820558" class="play-btn">&gt; PRE-REGISTER NOW</a>
-                            <a href="privacy_whopays.html" class="doc-btn">🛡️ Privacy Policy</a>
-                            <a href="faq_whopays.html" class="doc-btn">❓ FAQ</a>
+                        <a href="https://play.google.com/apps/internaltest/4701400643275820558" class="play-btn" data-i18n="preRegister">&gt; PRE-REGISTER NOW</a>
+                        <a href="privacy_whopays.html" class="doc-btn" data-i18n="privacy">🛡️ Datenschutz</a>
+                        <a href="faq_whopays.html" class="doc-btn" data-i18n="faq">❓ FAQ</a>
                     </div>
                 </div>
 
                 <!-- OLD PROJECT: DATA CORE -->
-                <div class="project-card card-datacore">
+                <div class="project-card card-datacore reveal">
                     <div class="tag">RELEASE v1.2.1</div>
                     <h2 class="project-title">Data Core: Idle Hacker Tycoon</h2>
-                    <p class="project-desc">
-                        Tauche ein in das Darknet. Baue mächtige Daten-Kerne, überwinde feindliche Firewalls 
+                    <p class="project-desc" data-i18n="datacoreDesc">
+                        Tauche ein in das Darknet. Baue mächtige Daten-Kerne, überwinde feindliche Firewalls
                         und automatisiere dein illegales Hacker-Imperium im klassischen Cyberpunk-Stil.
                     </p>
                     <div class="action-row">
-                        <a href="https://play.google.com/store/apps/details?id=com.rotti.datacore&hl=de" class="play-btn">&gt; GOOGLE PLAY STORE</a>
-                        <a href="privacy.html" class="doc-btn">🛡️ Privacy Policy</a>
+                        <a href="https://play.google.com/store/apps/details?id=com.rotti.datacore&hl=de" class="play-btn" data-i18n="playStore">&gt; GOOGLE PLAY STORE</a>
+                        <a href="privacy.html" class="doc-btn" data-i18n="privacy">🛡️ Datenschutz</a>
                     </div>
                 </div>
 
             </div>
 
             <!-- GLOBAL LINKS (Impressum gilt für alle) -->
-            <h3 class="section-title">// Globale Dokumente</h3>
+            <h3 class="section-title reveal" data-i18n="globalDocs">// Globale Dokumente</h3>
             <div class="link-grid">
-                <a href="impressum.html" class="terminal-link">
+                <a href="impressum.html" class="terminal-link reveal">
                     <span>⚖️</span>
-                    <span>Entwickler Impressum</span>
+                    <span data-i18n="impressum">Entwickler Impressum</span>
                 </a>
-                <a href="mailto:rotti.dev@gmail.com" class="terminal-link">
+                <a href="mailto:rotti.dev@gmail.com" class="terminal-link reveal">
                     <span>✉️</span>
-                    <span>Kontakt & Support</span>
+                    <span data-i18n="contact">Kontakt &amp; Support</span>
                 </a>
             </div>
         </main>
 
         <!-- FOOTER -->
-        <footer>
-            <p>&copy; 2026 Rotti Dev // All rights reserved.</p>
-            <p style="margin-top: 0.3rem; opacity: 0.6;">Encrypted connection established.</p>
+        <footer class="reveal">
+            <p data-i18n="footerRights">&copy; 2026 Rotti Dev // Alle Rechte vorbehalten.</p>
+            <p class="footer-sub" data-i18n="footerSub">Verschlüsselte Verbindung hergestellt.</p>
         </footer>
     </div>
 
+    <script src="script.js"></script>
 </body>
 </html>
