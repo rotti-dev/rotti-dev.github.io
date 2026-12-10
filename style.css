@@ -9,6 +9,7 @@
     --terminal-green: #00ff88;
     --neon-magenta: #e34bff;
     --neon-cyan: #22d3ee;
+    --neon-navy: #4f7cff;
     --text-main: #e6edf3;
     --text-muted: #8b96a5;
     --heading: #ffffff;
@@ -235,6 +236,16 @@ header {
 .card-datacore:hover {
     border-color: rgba(227, 75, 255, 0.4);
     box-shadow: 0 12px 40px rgba(227, 75, 255, 0.1);
+}
+
+.card-contextflow {
+    --accent: var(--neon-navy);
+    --accent-soft: rgba(79, 124, 255, 0.09);
+}
+
+.card-contextflow:hover {
+    border-color: rgba(79, 124, 255, 0.4);
+    box-shadow: 0 12px 40px rgba(79, 124, 255, 0.1);
 }
 
 .tag {
@@ -538,6 +549,7 @@ footer .footer-sub {
     --terminal-green: #009e63;
     --neon-magenta: #b929d8;
     --neon-cyan: #0e94b0;
+    --neon-navy: #1e3a8a;
     --text-main: #1c2534;
     --text-muted: #5c6779;
     --heading: #111827;

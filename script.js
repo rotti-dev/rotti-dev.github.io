@@ -53,6 +53,7 @@
         de: {
             status: 'SYSTEM ONLINE',
             datacoreDesc: 'Tauche ein in das Darknet. Baue mächtige Daten-Kerne, überwinde feindliche Firewalls und automatisiere dein illegales Hacker-Imperium im klassischen Cyberpunk-Stil.',
+            contextflowDesc: 'Automatisiere dein Smartphone mit Routinen für Ort, WLAN, Bluetooth & Wecker.',
             preRegister: '> PRE-REGISTER NOW',
             privacy: '🛡️ Datenschutz',
             faq: '❓ FAQ',
@@ -66,6 +67,7 @@
         en: {
             status: 'SYSTEM ONLINE',
             datacoreDesc: 'Dive into the darknet. Build powerful data cores, breach hostile firewalls and automate your illegal hacker empire in classic cyberpunk style.',
+            contextflowDesc: 'Automate your smartphone with routines for location, Wi-Fi, Bluetooth & alarms.',
             preRegister: '> PRE-REGISTER NOW',
             privacy: '🛡️ Privacy Policy',
             faq: '❓ FAQ',
